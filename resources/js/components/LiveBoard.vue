@@ -7,7 +7,6 @@ const lastTicket = ref(null);
 let pollTimer = null;
 
 async function fetchQueue() {
-  // Intentional gap: no try/catch error banner if API request fails
   const { data } = await axios.get('/api/queue');
   snapshot.value = data;
 }

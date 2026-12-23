@@ -10,10 +10,6 @@ class TicketFormatter
         'billing' => 'B',
     ];
 
-    /**
-     * Format a ticket code like G-001.
-     * Note camelCase method naming (inconsistent with snake_case helpers elsewhere).
-     */
     public static function formatTicketCode(string $serviceType, int $sequence): string
     {
         $prefix = self::PREFIX_MAP[strtolower($serviceType)] ?? 'X';

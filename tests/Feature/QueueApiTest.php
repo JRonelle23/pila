@@ -16,7 +16,6 @@ class QueueApiTest extends TestCase
 
     public function test_issue_ticket_rejects_unknown_service(): void
     {
-        // Note: currently throws uncaught InvalidArgumentException (500)
         $response = $this->postJson('/api/queue/tickets', [
             'service_type' => 'unknown',
         ]);

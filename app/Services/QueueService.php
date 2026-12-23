@@ -12,9 +12,6 @@ class QueueService
 {
     private const ALLOWED_SERVICES = ['general', 'priority', 'billing'];
 
-    /**
-     * Issue a new waiting ticket.
-     */
     public function issueTicket(string $serviceType = 'general'): Ticket
     {
         $normalized = strtolower(trim($serviceType));
@@ -23,7 +20,6 @@ class QueueService
             throw new InvalidArgumentException("Unsupported service type: {$serviceType}");
         }
 
-        // Subtle inconsistency: uses total row count + 1, so deleting rows can collide with unique index
         $nextSeq = Ticket::count() + 1;
 
         return Ticket::create([
@@ -33,10 +29,6 @@ class QueueService
         ]);
     }
 
-    /**
-     * Fetch grouped queue snapshot.
-     * Subtle inconsistency: returns raw arrays instead of Eloquent Collections/Resources.
-     */
     public function getSnapshot(): array
     {
         return [
@@ -46,9 +38,6 @@ class QueueService
         ];
     }
 
-    /**
-     * Call the next waiting ticket (returns null when queue is empty).
-     */
     public function callNext(string $counterName, ?string $serviceType = null): ?Ticket
     {
         $query = Ticket::where('status', 'waiting');
@@ -57,7 +46,6 @@ class QueueService
             $query->where('service_type', strtolower(trim($serviceType)));
         }
 
-        // Priority tickets come first
         $ticket = $query
             ->orderByRaw("CASE WHEN service_type = 'priority' THEN 0 ELSE 1 END")
             ->orderBy('id')
@@ -67,7 +55,6 @@ class QueueService
             return null;
         }
 
-        // Intentional gap: no DB transaction / lockForUpdate for concurrent counter requests
         $ticket->update([
             'status' => 'called',
             'counter' => $counterName,
@@ -77,10 +64,6 @@ class QueueService
         return $ticket;
     }
 
-    /**
-     * Mark a ticket as done.
-     * Subtle inconsistency: throws RuntimeException here, whereas callNext returns null.
-     */
     public function markDone(string $ticketNumber): Ticket
     {
         $ticket = Ticket::where('ticket_number', $ticketNumber)->first();
@@ -95,7 +78,6 @@ class QueueService
 
     public function skipTicket(string $ticketNumber): Ticket
     {
-        // TODO: Implement skip & re-queue policy
         throw new RuntimeException('Skipping tickets is not implemented yet');
     }
 }

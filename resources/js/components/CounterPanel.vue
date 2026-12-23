@@ -1,7 +1,6 @@
 <script>
 import axios from 'axios';
 
-// Subtle inconsistency: uses Options API here while LiveBoard.vue uses <script setup> Composition API
 export default {
   name: 'CounterPanel',
   data() {

@@ -21,7 +21,6 @@ class QueueController extends Controller
     {
         $serviceType = (string) $request->input('service_type', 'general');
 
-        // Intentional gap: InvalidArgumentException is not caught to return HTTP 422/400
         $ticket = $this->queueService->issueTicket($serviceType);
 
         return response()->json([
@@ -47,7 +46,6 @@ class QueueController extends Controller
 
     public function markDone(string $ticketNumber): JsonResponse
     {
-        // Intentional gap: uncaught RuntimeException returns 500 instead of 404
         $ticket = $this->queueService->markDone($ticketNumber);
         return response()->json($ticket);
     }

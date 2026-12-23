@@ -8,5 +8,4 @@ Route::prefix('queue')->group(function () {
     Route::post('/tickets', [QueueController::class, 'issue']);
     Route::post('/call-next', [QueueController::class, 'callNext']);
     Route::post('/tickets/{ticketNumber}/done', [QueueController::class, 'markDone']);
-    // TODO: Add skip route and auth:sanctum middleware for counter staff actions
 });
