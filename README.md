@@ -24,6 +24,19 @@ npm install
 npm run dev
 ```
 
+## Docker Setup
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose exec app composer install
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
+
+- App (Nginx + PHP-FPM): `http://localhost:8000`
+- Vite dev server: `http://localhost:5173`
+- MySQL: `localhost:3306` (`queuedesk` / `secret`)
+
 ## Project Layout
 ```
 app/

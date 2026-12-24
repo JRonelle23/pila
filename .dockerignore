@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+storage/*.key
+bootstrap/cache/*.php
+public/hot
+public/build
+npm-debug.log
+yarn-error.log
